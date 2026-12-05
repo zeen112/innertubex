@@ -1,7 +1,7 @@
 # InnerTubeX
 
-[![CI](https://github.com/MetrolistGroup/innertubex/actions/workflows/ci.yml/badge.svg)](https://github.com/MetrolistGroup/innertubex/actions/workflows/ci.yml)
-[![JitPack](https://jitpack.io/v/MetrolistGroup/innertubex.svg)](https://jitpack.io/#MetrolistGroup/innertubex)
+[![CI](https://github.com/zeen112/innertubex/actions/workflows/ci.yml/badge.svg)](https://github.com/zeen112/innertubex/actions/workflows/ci.yml)
+[![JitPack](https://jitpack.io/v/zeen112/innertubex.svg)](https://jitpack.io/#zeen112/innertubex)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
 InnerTubeX is an extended Android, JVM, and iOS Kotlin Multiplatform client for
@@ -53,29 +53,26 @@ InnerTubeX powers YouTube API access and stream extraction in a growing number o
 repositories {
     maven("https://jitpack.io") {
         content {
-            includeGroup("com.github.MetrolistGroup.innertubex")
+            includeGroup("com.github.zeen112.innertubex")
             includeGroup("com.github.MetrolistGroup.quackjs")
         }
     }
 }
 
 dependencies {
-    implementation("com.github.MetrolistGroup.innertubex:innertubex:v0.13.2")
+    implementation("com.github.zeen112.innertubex:innertubex:v0.13.2")
 }
 ```
 
 ## Minimal Usage
 
 ```kotlin
-val httpClient = HttpClient(OkHttp)
-val client = InnerTube(httpClient = httpClient)
+val client = InnerTube(
+    httpClient = HttpClient(OkHttp),
+)
 
-try {
-    val response = client.search(YouTubeClient.WEB, query = "query").body<SearchResponse>()
-} finally {
-    client.close()
-    httpClient.close()
-}
+val response = client.search(YouTubeClient.WEB, query = "query").body<SearchResponse>()
+client.close()
 ```
 
 The caller owns the supplied `HttpClient`. `InnerTube.close()` cancels only
@@ -173,7 +170,7 @@ of `allTests`.
 ## Development
 
 To test changes in the sibling `../quackjs` checkout without changing the hosted
-dependency, pass `-PuseLocalQuackJS`. This also works when Metrolist includes
+dependency, pass `-PuseLocalQuackJS`. This also works when Auvora includes
 InnerTubeX with `-PuseLocalInnerTubeX -PuseLocalQuackJS`.
 
 Watch configs that advertise `player_es6` first try the standard `player_ias`
